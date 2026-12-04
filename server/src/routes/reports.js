@@ -83,20 +83,25 @@ report('bordereau', 'Bordereau journalier', async (p, req) => {
             COALESCE(T.assure,0) AS assure, T.part_cli, R.paye AS regle
        FROM clients c
        JOIN (SELECT id_cli, SUM(montant) paye FROM reglements WHERE users = ? AND date_reglement = ? GROUP BY id_cli) R ON R.id_cli = c.id
-       LEFT JOIN (SELECT id_cli, SUM(montant) brut, SUM(remise) remise, SUM(part_assurance) assure, SUM(part_cli) part_cli FROM traitements GROUP BY id_cli) T ON T.id_cli = c.id
-       LEFT JOIN assurances a ON a.nom = c.profil
-      GROUP BY c.id, c.nom, a.taux_cli, T.brut, T.remise, T.assure, T.part_cli, R.paye ORDER BY c.id`, [user, date]) };
+       LEFT JOIN (SELECT id_cli, SUM(montant) brut, SUM(remise) remise, SUM(part_assurance) assure, SUM(part_cli) part_cli
+                    FROM traitements
+                   WHERE id_dossier IN (SELECT id_dossier FROM reglements WHERE users = ? AND date_reglement = ?)
+                   GROUP BY id_cli) T ON T.id_cli = c.id
+       LEFT JOIN (SELECT nom, MAX(taux_cli) AS taux_cli FROM assurances GROUP BY nom) a ON a.nom = c.profil
+      ORDER BY c.id`, [user, date, user, date]) };
 });
 
 report('impayes', 'Situation des impayés', async (p) => {
   const debut = D(p.debut, '2000-01-01'); const fin = D(p.fin, today());
   return { debut, fin, lignes: await q(
     `SELECT c.id AS id_cli, c.nom, MIN(t.id_date) AS id_date, SUM(t.part_cli) AS total_cli, SUM(t.part_assurance) AS total_assure,
-            COALESCE(MAX(r.regle),0) AS total_regle, SUM(t.part_cli) - COALESCE(MAX(r.regle),0) AS reste
-       FROM traitements t JOIN clients c ON c.id = t.id_cli
-       LEFT JOIN (SELECT id_cli, SUM(montant) regle FROM reglements GROUP BY id_cli) r ON r.id_cli = t.id_cli
-      WHERE t.id_date BETWEEN ? AND ?
-      GROUP BY c.id, c.nom HAVING SUM(t.part_cli) > COALESCE(MAX(r.regle),0) ORDER BY id_date`, [debut, fin]) };
+            SUM(COALESCE(r.regle,0)) AS total_regle, SUM(t.part_cli - COALESCE(r.regle,0)) AS reste
+       FROM (SELECT id_dossier, id_cli, MIN(id_date) AS id_date, SUM(part_cli) AS part_cli, SUM(part_assurance) AS part_assurance
+               FROM traitements WHERE id_date BETWEEN ? AND ? GROUP BY id_dossier, id_cli) t
+       JOIN clients c ON c.id = t.id_cli
+       LEFT JOIN (SELECT id_dossier, SUM(montant) AS regle FROM reglements GROUP BY id_dossier) r ON r.id_dossier = t.id_dossier
+      WHERE t.part_cli > COALESCE(r.regle,0)
+      GROUP BY c.id, c.nom ORDER BY id_date`, [debut, fin]) };
 });
 
 report('bulletin', 'Bulletin de salaire', async ({ matricule, mois, annee }) => {

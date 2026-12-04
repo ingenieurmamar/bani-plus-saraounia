@@ -47,11 +47,13 @@ export function crud({
 
   router.post('/', need(module, 'w'), wrap(async (req, res) => {
     const data = schema.parse(req.body);
+    // Lu avant la transaction : le pool n'a qu'une connexion sur Vercel
+    const hasUserCol = stamp ? await hasColumn(table, stamp) : false;
     const out = await tx(async (conn) => {
       const rec = { ...data };
       if (autoId) rec[pk] = await autoId(conn, rec);
       const names = Object.keys(rec).filter((k) => rec[k] !== undefined);
-      const hasStamp = stamp && !names.includes(stamp) && (await hasColumn(table, stamp));
+      const hasStamp = hasUserCol && !names.includes(stamp);
       if (hasStamp) { names.push(stamp); rec[stamp] = req.user.username; }
       await conn.query(
         `INSERT INTO ${table} (${names.join(',')}) VALUES (${names.map(() => '?').join(',')})`,

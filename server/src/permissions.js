@@ -23,7 +23,7 @@ export const ROLES = {
 export function normalizeRole(type = '') {
   const t = String(type).toLowerCase();
   if (t.startsWith('admin')) return 'Administrateur';
-  if (t.startsWith('m')) return 'Medecin';
+  if (/^m[eé]d/.test(t)) return 'Medecin';
   if (t.startsWith('cais')) return 'Caissier';
   if (t.startsWith('lab')) return 'Laborantin';
   if (t.startsWith('pharm')) return 'Pharmacien';

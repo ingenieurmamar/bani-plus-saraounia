@@ -2,6 +2,7 @@ import { ZodError } from 'zod';
 import { config } from './config.js';
 import { q } from './db.js';
 import { can, normalizeRole } from './permissions.js';
+import { verifyToken } from './security.js';
 
 /** Protection CSRF : en-tête personnalisé exigé sur les écritures. */
 export function csrfGuard(req, res, next) {
@@ -12,43 +13,29 @@ export function csrfGuard(req, res, next) {
   next();
 }
 
-/** Authentification désactivée : n'exige plus ni cookie ni jeton Bearer. */
+/** Authentification : jeton Bearer ou cookie, compte actif et version de jeton à jour. */
 export async function authenticate(req, res, next) {
-  try {
-    const [u] = await q(
-      `SELECT username, nom, fonction, type, service, statut, tel, token_version, must_change_password
-       FROM users
-       WHERE statut = 'Actif'
-       ORDER BY id ASC
-       LIMIT 1`
-    );
+  const header = req.get('Authorization') || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : req.cookies?.[config.cookieName];
+  const refuse = () => res.status(401).json({ error: 'Session invalide ou expirée' });
+  if (!token) return refuse();
 
-    if (u) {
-      req.user = {
-        ...u,
-        role: normalizeRole(u.type) || 'Administrateur',
-        mustChangePassword: false,
-      };
-      return next();
-    }
+  let payload;
+  try {
+    payload = verifyToken(token);
   } catch {
-    // Repli sur l'utilisateur par défaut si la base ne répond pas
+    return refuse();
   }
 
-  req.user = {
-    username: 'admin',
-    nom: 'Administrateur',
-    fonction: 'Administrateur',
-    type: 'Administrateur',
-    service: 'Direction',
-    statut: 'Actif',
-    tel: '',
-    token_version: 0,
-    must_change_password: 0,
-    role: 'Administrateur',
-    mustChangePassword: false,
-  };
-  next();
+  try {
+    const [u] = await q('SELECT * FROM users WHERE username = ?', [payload.sub]);
+    if (!u || u.statut !== 'Actif' || (u.token_version || 0) !== payload.tv) return refuse();
+    const { password, ...safe } = u;
+    req.user = { ...safe, role: normalizeRole(u.type), mustChangePassword: Boolean(u.must_change_password) };
+    next();
+  } catch (e) {
+    next(e);
+  }
 }
 
 export const need = (module, level = 'r') => (req, res, next) => {
