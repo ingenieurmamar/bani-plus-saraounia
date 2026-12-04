@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="BlankPage" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="30f44b2e-abad-424d-b2a9-5243b9d85967">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="id_date" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_fin" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT 
+    clients.profil,
+    assurances.taux_cli,
+    assurances.taux_assure,
+    assurances.assurance,
+    clients.nom,
+    traitements.id_dossier,
+    traitements.unite,
+    traitements.montant,
+    traitements.part_cli,
+    traitements.part_assurance,
+    traitements.tarif,
+    facture.id,
+    facture.debut,
+    facture.fin,
+    facture.date_facture,
+    traitements.id_prestation,
+    traitements.id_date
+FROM facture
+JOIN assurances 
+    ON facture.profil = assurances.assurance
+JOIN clients 
+    ON clients.profil = assurances.nom
+JOIN traitements 
+    ON clients.id = traitements.id_cli
+WHERE traitements.id_date <= $P{id_fin}
+AND traitements.id_date >= $P{id_date}
+ORDER BY clients.profil, traitements.id_dossier
+
+]]>
+	</queryString>
+	<field name="profil" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="taux_cli" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="taux_assure" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assurance" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nom" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_dossier" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="unite" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="montant" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="part_cli" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="part_assurance" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tarif" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="debut" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fin" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="date_facture" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_prestation" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_date" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<variable name="cpt" class="java.lang.Integer" resetType="Group" resetGroup="G_assurance" incrementType="Group" incrementGroup="G_ID" calculation="Count">
+		<variableExpression><![CDATA[$F{nom}]]></variableExpression>
+		<initialValueExpression><![CDATA[]]></initialValueExpression>
+	</variable>
+	<variable name="t_brut" class="java.lang.Integer" resetType="Group" resetGroup="G_assure" calculation="Sum">
+		<variableExpression><![CDATA[$F{montant}]]></variableExpression>
+	</variable>
+	<variable name="t_assure" class="java.lang.Integer" resetType="Group" resetGroup="G_assure" calculation="Sum">
+		<variableExpression><![CDATA[$F{part_assurance}]]></variableExpression>
+	</variable>
+	<variable name="t_cli" class="java.lang.Integer" resetType="Group" resetGroup="G_assure" calculation="Sum">
+		<variableExpression><![CDATA[$F{part_cli}]]></variableExpression>
+	</variable>
+	<variable name="s_cli" class="java.lang.Integer" resetType="Group" resetGroup="G_assurance" calculation="Sum">
+		<variableExpression><![CDATA[$F{part_cli}]]></variableExpression>
+	</variable>
+	<variable name=" s_assure" class="java.lang.Integer" resetType="Group" resetGroup="G_assurance" calculation="Sum">
+		<variableExpression><![CDATA[$F{part_assurance}]]></variableExpression>
+	</variable>
+	<variable name="s_brut" class="java.lang.Integer" resetType="Group" resetGroup="G_assurance" calculation="Sum">
+		<variableExpression><![CDATA[$F{montant}]]></variableExpression>
+	</variable>
+	<variable name="printedId" class="java.util.HashSet" resetType="Group" resetGroup="G_assurance" calculation="System">
+		<variableExpression><![CDATA[$F{id_dossier}]]></variableExpression>
+		<initialValueExpression><![CDATA[new java.util.HashSet()]]></initialValueExpression>
+	</variable>
+	<group name="G_assurance" isStartNewPage="true" keepTogether="true">
+		<groupExpression><![CDATA[$F{assurance}]]></groupExpression>
+		<groupHeader>
+			<band height="151">
+				<subreport>
+					<reportElement x="0" y="0" width="200" height="100" uuid="551bc737-0cfa-472c-b823-4e34d89d94c8"/>
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					<subreportExpression><![CDATA["C:\\Program Files (x86)\\IIR NIGER\\BANI\\REPORT\\ENTETE.jasper"]]></subreportExpression>
+				</subreport>
+				<textField>
+					<reportElement x="133" y="100" width="260" height="24" uuid="aaab9406-a1ba-43d5-bd29-34131f146502"/>
+					<textElement textAlignment="Center" markup="none">
+						<font fontName="Arial" size="18" isBold="true" isUnderline="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["FACTURE N° 00"+$F{id}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="267" y="126" width="100" height="20" uuid="6b9217c7-6143-4e81-8800-0d681f6d3d4e"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format($F{fin})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="228" y="126" width="39" height="20" uuid="37960028-4167-4575-80da-b88bfc04de92"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Au :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="118" y="126" width="100" height="20" uuid="8fbf5727-5e6b-4481-b93e-63857b336eee"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format($F{debut})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="126" width="118" height="20" uuid="589078a5-1ab7-4da5-b7e1-1b37f9629137"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Date allant du :]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="112">
+				<rectangle radius="10">
+					<reportElement x="0" y="0" width="319" height="70" uuid="c66034d1-7445-48f0-8529-ca97072d5581"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="5" y="5" width="155" height="20" uuid="cedd4ddc-d16a-4100-b46a-1525f27d89b2"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total Général Brut :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="160" y="45" width="96" height="20" uuid="14ccd39a-5579-42fb-9543-129a3a6665e6"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{ s_assure}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0">
+					<reportElement x="160" y="25" width="96" height="20" uuid="476c539b-b5e8-4afe-a991-cab32553bccd"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{s_cli}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="5" y="45" width="155" height="20" uuid="1fe32116-40b7-43f6-ba78-92237920c47b"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total Part assurance :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="160" y="5" width="96" height="20" uuid="a24028ef-0dc5-46b1-8a0c-1b0d2ead2dac"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{s_brut}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="5" y="25" width="155" height="20" uuid="5c4a1c90-cfaf-460f-9012-331847058846"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total Part client :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="0" y="77" width="319" height="16" uuid="ddbbcc1c-6e0a-4f04-beda-3a76194b4589"/>
+					<textElement>
+						<font size="12" isBold="true" isItalic="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Fait à Agadez le "+new SimpleDateFormat("dd/MM/yyyy").format($F{date_facture})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="393" y="92" width="160" height="20" uuid="ae853de5-feee-4e4b-b3bf-f1297fb53a3a"/>
+					<textElement textAlignment="Center">
+						<font size="14" isBold="true" isUnderline="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Le Directeur"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="G_assure" isStartNewPage="true" keepTogether="true">
+		<groupExpression><![CDATA[$F{profil}]]></groupExpression>
+		<groupHeader>
+			<band height="25">
+				<staticText>
+					<reportElement x="0" y="0" width="91" height="20" uuid="9a8fefce-0737-476f-9fbe-786c98a20e66"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Entreprise :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="91" y="1" width="137" height="20" uuid="fab99666-1e28-4b05-8220-6e11a06670b8"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{profil}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="228" y="0" width="91" height="20" uuid="87faa3bf-2400-4998-96db-b60aaf8f5bff"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Assuré par :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="319" y="0" width="121" height="20" uuid="7e87dc8f-2fc7-472f-a265-f015b30e68d4"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{assurance}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="454" y="0" width="42" height="20" uuid="f45220b4-777e-4d3e-99bc-142f806cbff3"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Taux :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="496" y="1" width="59" height="20" uuid="6852a34b-b74d-49f7-922e-9498fa4165b0"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{taux_assure}+"%"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="70">
+				<textField pattern="#,##0">
+					<reportElement x="156" y="5" width="100" height="20" uuid="a17b6da1-3f46-4935-8e78-492f898cfd0c"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{t_brut}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="5" width="156" height="20" uuid="786bb9ac-49c3-4aef-a214-c5e574748480"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total Brut :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="25" width="156" height="20" uuid="93b7d914-8f11-4451-b74c-53aeb4fb3d8f"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Part client :]]></text>
+				</staticText>
+				<textField pattern="#,##0">
+					<reportElement x="156" y="25" width="100" height="20" uuid="2d235fc6-1906-4919-93f6-ac687905cc06"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{t_cli}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0">
+					<reportElement x="156" y="45" width="100" height="20" uuid="14ffbf75-a850-46de-a9a3-86b520da2c81"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{t_assure}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="45" width="156" height="20" uuid="43658b03-6b82-4c81-8dd0-89541668d4b0"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Part assurance :]]></text>
+				</staticText>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="G_ID">
+		<groupExpression><![CDATA[$F{id_dossier}]]></groupExpression>
+		<groupHeader>
+			<band height="36">
+				<staticText>
+					<reportElement x="190" y="18" width="177" height="18" uuid="2b422dbc-0508-4aaa-b25c-730b832657b9"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Id Traitement]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="28" y="18" width="49" height="18" uuid="469c8a70-acbb-4f98-8b7c-23131ec55346"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{id_dossier}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="77" y="18" width="113" height="18" uuid="7b02544b-eb91-4a42-a2c5-75df68658a44"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement>
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{nom}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="367" y="18" width="48" height="18" uuid="bb820249-6901-4d5c-9264-eb1fd3951f6b"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Date]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="415" y="18" width="38" height="18" uuid="8929f78e-c660-49f0-895c-38636619472a"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Unité]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="453" y="18" width="43" height="18" uuid="a9d73d29-f389-4d56-a047-85c214287984"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tarif]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="496" y="18" width="59" height="18" uuid="76719dc4-1f35-4232-91d5-eebafb9bd607"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Montant]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="0" width="28" height="18" uuid="0f912e5f-7470-4fdf-8bf9-8e1f87999085"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[N°]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="28" y="0" width="49" height="18" uuid="09f98e5a-02a6-4152-9a84-69b5a366a5e0"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Id Doc]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="77" y="0" width="113" height="18" uuid="7d071d0b-8a38-4e35-80c6-e4793f9ceb5c"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Nom client]]></text>
+				</staticText>
+				<textField evaluationTime="Auto">
+					<reportElement x="0" y="18" width="28" height="18" uuid="79b2a8a4-91d6-4210-a741-395f64febccc"/>
+					<box leftPadding="3">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{cpt}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="18" splitType="Stretch">
+			<textField>
+				<reportElement x="190" y="0" width="177" height="18" uuid="b59e3bbf-7a65-4e21-837f-1308fd0262ec"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_prestation}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="367" y="0" width="48" height="18" uuid="746081c2-986f-4959-9342-91bf50718724"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yy").format($F{date_facture})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="415" y="0" width="38" height="18" uuid="5c3dee99-e1d1-4cc0-88eb-5276a09ba524"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{unite}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement x="496" y="0" width="59" height="18" uuid="43b35572-2647-48ac-9bb7-ba1b434daa96"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{montant}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement x="453" y="0" width="43" height="18" uuid="06ad5bb5-42ca-4212-a66f-5523bcdfb572"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tarif}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

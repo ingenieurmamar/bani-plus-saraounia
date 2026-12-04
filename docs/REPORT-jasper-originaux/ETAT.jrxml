@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9a43f64c-9160-469c-ba92-c48170cc4cd1">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="mois" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="annee" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select SALAIRE.matricule, SALAIRE.montant_brut,SALAIRE.avance,SALAIRE.fssp, SALAIRE.cnss, SALAIRE.its, SALAIRE.salaire_net,SALAIRE.prime, SALAIRE.indemnites, SALAIRE.indemnite_np,SALAIRE.salaire_impo, SALAIRE.date_salaire,SALAIRE.mois,SALAIRE.anciennete, SALAIRE.annee,SALAIRE.users, EMPLOYES.nom, EMPLOYES.salaire, EMPLOYES.fonction from SALAIRE, EMPLOYES where SALAIRE.matricule=EMPLOYES.id and SALAIRE.mois=$P{mois} and SALAIRE.annee=$P{annee}]]>
+	</queryString>
+	<field name="matricule" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="montant_brut" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="avance" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fssp" class="java.lang.Float">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="cnss" class="java.lang.Float">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="its" class="java.lang.Float">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="salaire_net" class="java.lang.Float">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="prime" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="indemnites" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="indemnite_np" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="salaire_impo" class="java.lang.Float">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="date_salaire" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mois" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="anciennete" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annee" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="users" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nom" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="salaire" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fonction" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<variable name="t_cnss" class="java.lang.Float" calculation="Sum">
+		<variableExpression><![CDATA[$F{cnss}]]></variableExpression>
+	</variable>
+	<variable name="t_its" class="java.lang.Float" calculation="Sum">
+		<variableExpression><![CDATA[$F{its}]]></variableExpression>
+	</variable>
+	<variable name="t_salaire" class="java.lang.Float" calculation="Sum">
+		<variableExpression><![CDATA[$F{salaire_net}]]></variableExpression>
+	</variable>
+	<variable name="t_fssp" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{fssp}.intValue()]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="170" splitType="Stretch">
+			<textField>
+				<reportElement x="245" y="101" width="328" height="26" uuid="a0ab7d8a-7bcb-4b9a-ab3e-1ddf2051374f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="20" isBold="true" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Etat de Salaire"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="126" width="78" height="20" uuid="720ffca7-3c82-42e4-9a42-2e200acf3e97"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Traité le :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="78" y="126" width="150" height="20" uuid="4ed224fd-d3bc-4a5b-9e02-5ae8849b14b4"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd-MM-yyyy").format($F{date_salaire})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="353" y="126" width="150" height="20" uuid="d6215276-2035-4b70-99d7-dba22c14bfa7"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mois}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="275" y="126" width="78" height="20" uuid="34049674-56dc-4fe2-b179-413939e36d13"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Mois :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="608" y="126" width="150" height="20" uuid="23509c88-54f2-46db-8d14-1f1a0144eb2e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{annee}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="530" y="126" width="78" height="20" uuid="be0fd728-f7e3-4a5f-95fc-dc4b1a3003c8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Année :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="150" width="28" height="20" uuid="e7b726d4-4b88-4a57-bcaa-b173ef0fdd5d"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N°]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="28" y="150" width="200" height="20" uuid="aa43bd51-91e1-43ce-acc7-a894275b724f"/>
+				<box leftPadding="2">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Noms]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="228" y="150" width="70" height="20" uuid="c9176774-d826-41fc-b5e6-70a31b783a5c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Salaire B]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="298" y="150" width="55" height="20" uuid="7f7a3016-2017-4684-8d6c-6191ea631f32"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Prime]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="353" y="150" width="44" height="20" uuid="c8742dc0-0cdd-4441-bfe2-7b2983731955"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Indem.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="397" y="150" width="46" height="20" uuid="90bce22b-cb82-4bb2-9bcb-4a3c300e1e14"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CNSS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="488" y="150" width="42" height="20" uuid="954e7f41-71a1-4636-8518-3bcb50928fd3"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Avance]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="530" y="150" width="71" height="20" uuid="e689a0c8-4b88-4c70-9f57-14937a4b7bdf"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Salaire Net]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="672" y="150" width="130" height="20" uuid="469cfc54-9939-42aa-866c-4464bfb60fe2"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Signature]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="443" y="150" width="45" height="20" uuid="770c391c-16c6-423f-a5f2-f6bbf1e00419"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ITS]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="0" width="200" height="100" uuid="ebc98dba-494a-4586-b13e-97a99acb3e82"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["C:\\Program Files (x86)\\IIR NIGER\\BANI\\REPORT\\ENTETE.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="601" y="150" width="71" height="20" uuid="294d177b-913b-4efc-8825-db1dab1e3e8f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FSSP (1%)]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="28" height="20" uuid="b7ea749b-aacc-4b14-977f-465f7f457566"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{COLUMN_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="28" y="0" width="200" height="20" uuid="ec64986b-b0e8-4274-b868-b8ee395502c2"/>
+				<box leftPadding="2">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nom}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="228" y="0" width="70" height="20" uuid="6b7e2388-9a91-44e3-bd55-635a701fadbc"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{montant_brut}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="298" y="0" width="55" height="20" uuid="6f9b7d1d-0dac-4ad6-b551-8e7fb6f5ec0c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prime}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="353" y="0" width="44" height="20" uuid="40dbff1e-493e-465f-be3d-e682773e640c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{indemnites}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="397" y="0" width="46" height="20" uuid="b6102b38-e47e-4070-a3a7-87f5f128a718"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cnss}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="488" y="0" width="42" height="20" uuid="3d3c8b64-0bba-4e0c-8182-91eab47d26f0"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{avance}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="530" y="0" width="71" height="20" uuid="8e61940e-6dc5-4572-bda7-5afc12686fcf"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{salaire_net}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="672" y="0" width="130" height="20" uuid="28717b52-accf-4169-a2db-e8790d7c3a2f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="443" y="0" width="45" height="20" uuid="762c9b33-4be1-473a-b809-b9176b719db5"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{its}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="601" y="0" width="71" height="20" uuid="fe8ca911-e1c8-4691-8170-2c066a7fcbbc"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fssp}.intValue()]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="103" splitType="Stretch">
+			<textField>
+				<reportElement x="116" y="6" width="119" height="20" uuid="bbe349d4-7129-4ee6-9dfb-7525192adf7a"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{t_cnss}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="6" width="109" height="20" uuid="3cf49cb2-5670-4d80-976a-b602c414ef41"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total CNSS :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="116" y="26" width="119" height="20" uuid="260b37f3-c412-4097-8d0a-308739a3272d"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{t_its}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="26" width="109" height="20" uuid="093acf5f-c7e1-4eec-a9f0-6a419412a198"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total ITS :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="116" y="65" width="119" height="20" uuid="f9ad5987-1bed-4f37-871e-e093ff18ebc0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{t_salaire}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="64" width="109" height="20" uuid="4022dc4d-1748-434d-809d-ae3847e0edf8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total  Salaires :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="83" width="473" height="20" uuid="643a8351-c411-4e9f-a50b-1eca670ebd27"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="10" isItalic="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Imprimé le " +new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()) + " par : "+$F{users}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="46" width="109" height="20" uuid="935536de-b0b1-4bc1-9aa9-7a3228b3c35f"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total  FSSP :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="116" y="46" width="119" height="20" uuid="10c78d9d-5c66-4e39-a726-3cb926cdcb67"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{t_fssp}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

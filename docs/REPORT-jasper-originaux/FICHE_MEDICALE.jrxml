@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ec08d31d-01f4-46a8-a485-7f852beb2242">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="391"/>
+	<parameter name="id_dossier" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select TRAITEMENTS.id_cli,CLIENTS.age,CLIENTS.nom,REGLEMENTS.users,REGLEMENTS.montant as montant_regle,ASSURANCES.nom as assurance, TRAITEMENTS.id_prestation,TRAITEMENTS.id_date,TRAITEMENTS.tarif,TRAITEMENTS.unite,TRAITEMENTS.montant,TRAITEMENTS.taux_cli,PRESTATIONS.categorie,REGLEMENTS.id from TRAITEMENTS,PRESTATIONS,REGLEMENTS,CLIENTS,ASSURANCES where ASSURANCES.nom=CLIENTS.profil and CLIENTS.id=TRAITEMENTS.id_cli and REGLEMENTS.id_dossier=TRAITEMENTS.id_dossier and PRESTATIONS.designation=TRAITEMENTS.id_prestation and TRAITEMENTS.id_dossier=$P{id_dossier} group by TRAITEMENTS.id_prestation order by  PRESTATIONS.categorie,TRAITEMENTS.id_prestation]]>
+	</queryString>
+	<field name="id_cli" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="age" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nom" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="users" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="montant_regle" class="java.lang.Integer"/>
+	<field name="assurance" class="java.lang.String"/>
+	<field name="id_prestation" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_date" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tarif" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="unite" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="montant" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="taux_cli" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="categorie" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<group name="G_ID">
+		<groupExpression><![CDATA[$F{id_cli}]]></groupExpression>
+		<groupHeader>
+			<band height="218">
+				<subreport>
+					<reportElement x="0" y="0" width="200" height="100" uuid="6a06b3e9-3f7a-491c-99ad-3e3e57c50c70"/>
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					<subreportExpression><![CDATA["C:\\Program Files (x86)\\IIR NIGER\\BANI\\REPORT\\ENTETE.jasper"]]></subreportExpression>
+				</subreport>
+				<textField>
+					<reportElement x="106" y="93" width="352" height="26" forecolor="#000000" uuid="a7ff8ebf-ad9e-4ef1-a473-239bd2dc99ff"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="16" isBold="true" isItalic="false" isUnderline="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["FICHE MEDICALE N° : "+ $P{id_dossier}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="106" y="119" width="247" height="18" forecolor="#000000" uuid="786062ac-1dd2-49a9-9af2-1d5d6e87faaf"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{nom}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="106" y="157" width="111" height="18" forecolor="#000000" uuid="faeeae4d-3cf0-406b-9ffa-42095e6dc586"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{assurance}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="233" y="158" width="73" height="18" forecolor="#000000" uuid="caf14893-ade7-4ad7-9385-551ac888db2b"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Taux client :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="434" y="119" width="43" height="18" forecolor="#000000" uuid="1c1551cf-4b67-4c31-bb4e-1052e9772ba9"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Age :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="383" y="157" width="95" height="18" forecolor="#000000" uuid="d9473896-8218-47b0-a128-708729b6c192"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Date Examen :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="477" y="157" width="78" height="18" forecolor="#000000" uuid="357fc73e-6658-4368-bbe0-0376eb0667f5"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format($F{id_date})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="119" width="106" height="18" forecolor="#000000" uuid="b207a063-c1c3-44f2-92dc-ba2c00b437a2"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Nom complet :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="478" y="119" width="77" height="18" forecolor="#000000" uuid="53f12b61-7926-4b01-8d75-4ec616c1ef0f"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{age}+" an(s)"]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="157" width="106" height="18" forecolor="#000000" uuid="2579f923-478a-410a-bb07-22082a7e8beb"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Assuré par :]]></text>
+				</staticText>
+				<textField pattern="###0">
+					<reportElement x="306" y="158" width="45" height="18" forecolor="#000000" uuid="859303e2-3ec0-4e84-b690-27c7c031099c"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{taux_cli}+"%"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="106" y="194" width="206" height="18" forecolor="#000000" uuid="d55a57f7-e64e-41d1-818d-6dca222f1b73"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["......................................................."]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="194" width="106" height="18" forecolor="#000000" uuid="f39b9b3c-a360-478f-830a-4df9b6aa1a5b"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Prescrit par :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="311" y="176" width="97" height="18" forecolor="#000000" uuid="e21ed211-0d5d-4e39-9ba4-7d9f417332c0"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["........................."]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="217" y="176" width="95" height="18" forecolor="#000000" uuid="596f5e67-6dc9-4cc3-858b-33c98aac4f8a"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Température :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="107" y="175" width="110" height="18" forecolor="#000000" uuid="7a38a3bd-ee2d-4357-8c86-7d82acc38921"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["................................."]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="175" width="106" height="18" forecolor="#000000" uuid="41f4cd9b-5583-4ee6-9369-e9a24d766dc1"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Tension arterielle: ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="384" y="137" width="50" height="18" forecolor="#000000" uuid="e234f0f2-67e1-4fec-a55f-770380d2a151"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[POULS :]]></text>
+				</staticText>
+				<textField pattern="###0">
+					<reportElement x="283" y="138" width="90" height="18" forecolor="#000000" uuid="f128ab9c-895b-4d60-9f0f-6a577dc899a8"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["........................"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="107" y="137" width="111" height="18" forecolor="#000000" uuid="3979aeb6-7e9d-4bab-89e8-0a53cb8371b5"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["....................."]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="234" y="138" width="49" height="18" forecolor="#000000" uuid="4aca5981-0e2d-42bf-87f1-ac60ad61faaf"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Taille :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="434" y="137" width="122" height="18" forecolor="#000000" uuid="c872c853-df20-4396-804d-4b076e4edf1e"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["....................."]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="137" width="106" height="18" forecolor="#000000" uuid="1111fd7b-6685-414c-95d9-8271ad9d4758"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Poids :]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="447">
+				<rectangle>
+					<reportElement x="0" y="0" width="166" height="28" uuid="9b46e6ac-b33e-45d0-97d8-ed58c12ebf25"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="0" width="78" height="28" uuid="892545c3-f6bf-4636-a5eb-55f82f10d8d8"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="0" width="77" height="28" uuid="d4192e22-08be-472b-bf99-9756b3ecab0c"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="0" width="78" height="28" uuid="6371b09e-badf-4931-ba6e-4ff94460f020"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="0" width="78" height="28" uuid="199b38ee-bacc-4484-a8db-9e5399a4d2c7"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="0" width="78" height="28" uuid="9f43ed97-bc90-4acd-b755-70a65b3381ea"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="28" width="166" height="38" uuid="1ad99f5b-3930-439e-b145-0289baa12cfa"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="28" width="78" height="38" uuid="33047555-1ff8-469f-898a-995438f0d59a"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="28" width="78" height="38" uuid="d1a901d5-1d2d-4cff-aac1-37277afdffde"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="28" width="78" height="38" uuid="e72c94fa-e3b5-4218-8dd1-ce8c817358ec"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="28" width="78" height="38" uuid="22272bdb-2d06-4bc8-9ba8-287856de981c"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="28" width="77" height="38" uuid="d61bc4ef-f0dc-4385-9ef6-3832de277afd"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="66" width="166" height="38" uuid="c6c88136-cb72-419b-9a14-9d647b3d8ca9"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="66" width="78" height="38" uuid="9088a810-82b7-476f-902e-6fde5063d17a"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="66" width="78" height="38" uuid="518db723-514e-4292-b6bc-8d8a7c3b7a60"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="66" width="78" height="38" uuid="4913e8d4-a704-468a-ba50-f21282f98f74"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="66" width="78" height="38" uuid="4bcba47c-87de-4f44-966e-d211463137b5"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="66" width="77" height="38" uuid="9785e67e-8bcb-4d7d-9936-9e4f484aa9fe"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="104" width="78" height="38" uuid="62a168de-592d-4c3b-ae49-9dce8355eb17"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="104" width="78" height="38" uuid="9681a786-d575-48b4-99e5-32dda2fe99b0"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="104" width="78" height="38" uuid="c56c3ca0-31eb-4a9b-81f0-d3e113205fd2"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="104" width="166" height="38" uuid="48f70759-6b53-4434-9c14-0b6eb8fcfdb3"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="104" width="77" height="38" uuid="3751d64d-f1fc-4fb0-8f8f-f7bc68c591f0"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="104" width="78" height="38" uuid="2e6e60de-82e1-47d7-aef2-69d74272e656"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="142" width="78" height="38" uuid="b696de12-ef7a-48a5-80e1-86d928f8a6d0"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="142" width="78" height="38" uuid="b27e7bcb-611f-4d73-a2c5-23a27465abeb"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="142" width="166" height="38" uuid="5730fed6-0aad-4a76-bfa3-25c279abe786"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="142" width="78" height="38" uuid="4042494e-91ca-46be-8506-0a762dcb3b1a"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="142" width="77" height="38" uuid="4780db1a-7bbc-46a2-be7a-42756fdf3b87"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="142" width="78" height="38" uuid="09941b17-50e5-47ef-8c9d-fd2a2ce56d9a"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="179" width="78" height="38" uuid="310ffb7d-c764-4e96-96c1-9a2298aef921"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="179" width="78" height="38" uuid="4494281a-35a5-4f6c-bcda-a85de2983924"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="179" width="166" height="38" uuid="6173a95b-f0a8-46b6-a34a-0716cd760e1d"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="179" width="78" height="38" uuid="a8b57cdc-cf1e-43a2-a6da-59a22e51f8ab"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="179" width="77" height="38" uuid="4e102d2f-124e-4039-a368-c468808a962a"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="179" width="78" height="38" uuid="fb51fcbc-ecb6-4b5b-a778-20f984c64212"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="217" width="78" height="38" uuid="c0255f52-5fc7-4d79-bb82-65ff90230309"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="217" width="78" height="38" uuid="7bec94ae-3f85-4763-81e3-6f295d5e4189"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="217" width="166" height="38" uuid="b4f3f328-871a-4160-a3ee-5d61ec58f710"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="217" width="78" height="38" uuid="13dd550a-4107-4182-9bee-88055d70b7a6"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="217" width="77" height="38" uuid="22ba821c-d158-4b12-b0cc-f6c590aeff4c"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="217" width="78" height="38" uuid="79ce33f4-7899-4828-a60e-e6343e32b031"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="1" y="0" width="165" height="28" uuid="2e4476a2-e65b-49b8-896f-5fdfb8da7e39"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[MEDICAMENT]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="166" y="0" width="78" height="28" uuid="b1048c56-ddee-4b66-9710-ea959f4ccf71"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[DATE]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="323" y="0" width="78" height="28" uuid="4dcaec26-c619-40ac-a504-3e52464da859"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[MIDI]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="243" y="0" width="78" height="28" uuid="68749645-8b10-4876-917e-41e4e83ead93"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[MATIN]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="399" y="0" width="78" height="28" uuid="affa70ae-72d7-4d9d-a2cb-9350590f20ed"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[SOIR]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="477" y="0" width="78" height="28" uuid="2afa6690-c097-4a25-98aa-d0fcbbb7542f"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[COUCHER]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="321" y="255" width="78" height="38" uuid="37dd3910-c98b-4394-aecf-efde6d9c3970"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="255" width="78" height="38" uuid="3883a195-2dff-4dcd-bede-eeb701e59b17"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="255" width="166" height="38" uuid="a9d5c6d3-b765-45fe-9735-40306c434429"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="255" width="77" height="38" uuid="ceeb1168-a198-467e-8b3c-8792922ee069"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="255" width="78" height="38" uuid="c91aa5df-55f7-4247-9512-d0afc368275c"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="255" width="78" height="38" uuid="59a1e30d-40ad-4e28-8d15-56ed8c12e1c0"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="293" width="78" height="38" uuid="6b3ead83-fafe-4d10-80bf-cb4bbb746e81"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="293" width="78" height="38" uuid="573af2ff-8545-425b-bde2-5f20d6b3ae96"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="293" width="166" height="38" uuid="70ca65b4-6511-4709-adb7-6e28c7398f45"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="293" width="77" height="38" uuid="5fbf0453-a716-414c-9ecd-c4b3947941ab"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="293" width="78" height="38" uuid="8cd09339-0a99-4ee8-b06b-13f66dc2147a"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="293" width="78" height="38" uuid="4fc02228-9561-4ae6-a7e8-4aecdc4cd476"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="331" width="78" height="38" uuid="480afca1-355c-417f-8f4b-fae041b9269c"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="331" width="78" height="38" uuid="64f2a396-29f9-4ddd-bc7a-f4d2baebbb42"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="331" width="166" height="38" uuid="4be29408-a9ad-4fdf-83eb-2e097d6926f8"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="331" width="77" height="38" uuid="cd8ab9d0-42df-4e40-b124-7e2954eaa9fa"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="331" width="78" height="38" uuid="53fbf756-9df4-4569-876f-ab75c0932216"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="331" width="78" height="38" uuid="405cf395-2e95-44c8-9049-283cb77f63d0"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="321" y="369" width="78" height="38" uuid="b2a58456-d36b-4d3e-b225-d4f3538fea94"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="399" y="369" width="78" height="38" uuid="7741beff-e9c4-416b-8176-09b174cb3659"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="369" width="166" height="38" uuid="49534b7c-81ff-42ad-8ad9-5db3bfc65931"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="244" y="369" width="77" height="38" uuid="e301453d-1849-4ef4-9457-b9c90d341761"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="166" y="369" width="78" height="38" uuid="ee905207-9709-4cbd-a694-69a789c3d89c"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="477" y="369" width="78" height="38" uuid="9f9b8d9c-3e72-4693-8400-cd45e2cf3f7c"/>
+				</rectangle>
+				<textField>
+					<reportElement x="1" y="411" width="322" height="18" forecolor="#000000" uuid="4efbce36-5561-4764-adb0-fb45569e6982"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="9" isBold="false" isItalic="false" isUnderline="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Imprimé, le : " + new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date())]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="399" y="414" width="156" height="18" forecolor="#000000" uuid="6c79018a-b2c4-432d-ab10-3521705e98bc"/>
+					<box rightPadding="3">
+						<pen lineWidth="0.0"/>
+						<topPen lineWidth="0.0"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="0.0"/>
+						<rightPen lineWidth="0.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="12" isBold="true" isItalic="false" isUnderline="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["LE MEDECIN"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+</jasperReport>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="421" pageHeight="595" columnWidth="381" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="fd73b8ad-153b-4238-904c-cf2949425400">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="110"/>
+	<parameter name="id_avance" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select AVANCE.matricule, AVANCE.montant, AVANCE.date_avance,AVANCE.mois, AVANCE.annee,AVANCE.users, EMPLOYES.nom, EMPLOYES.salaire, EMPLOYES.fonction from AVANCE, EMPLOYES where AVANCE.matricule=EMPLOYES.id and AVANCE.id=$P{id_avance}]]>
+	</queryString>
+	<field name="matricule" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="montant" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="date_avance" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mois" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annee" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="users" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nom" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="salaire" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fonction" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="119" splitType="Stretch">
+			<staticText>
+				<reportElement x="50" y="99" width="266" height="20" uuid="2317dfc9-f8f7-4e85-bed6-51d344ea3d36"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="16" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[DECHARGE AVANCE SUR SALAIRE]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="3" y="0" width="200" height="100" uuid="6b6dff00-81c2-4ec2-bd7e-d25645b35cbf"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["C:\\Program Files (x86)\\IIR NIGER\\BANI\\REPORT\\ENTETE.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<detail>
+		<band height="196" splitType="Stretch">
+			<rectangle>
+				<reportElement x="3" y="118" width="295" height="78" uuid="db9eb783-a349-4e8c-a119-5ffd84ee8a16"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="8" y="0" width="61" height="20" uuid="a41d40a2-57d2-44c9-b972-4409489eb94e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date du :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="8" y="29" width="61" height="20" uuid="3cb5e30a-4816-459f-96d2-27933e381397"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Matricule :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="69" y="0" width="137" height="20" uuid="095ed478-6103-4cfe-ad69-027f42e34a43"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format($F{date_avance})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="69" y="29" width="129" height="20" uuid="94ab82ec-ad2c-4d60-a3f4-e2b7c2cc28bd"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{matricule}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="175" y="118" width="123" height="20" uuid="f45d24fe-b4d8-4d89-b63f-c5daf79387ae"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{montant}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="118" width="157" height="20" uuid="1adaad2c-6837-490c-bc4c-231ae068bc10"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Montant pris (avance) : ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="175" y="145" width="123" height="20" uuid="d53db7c6-da3f-46bf-abe3-4c38470012c0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mois}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="144" width="167" height="20" uuid="9d047250-6138-4130-8f78-00b36dffbe70"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Avance sur salaire mois de :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="8" y="172" width="167" height="20" uuid="3d7040e2-26c0-4a53-8a94-c1d241a1cea6"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Avance sur salaire année :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="175" y="172" width="123" height="20" uuid="2ade4b4c-68d5-42bc-84b9-c4d5e0abea03"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{annee}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="51" width="61" height="20" uuid="434c3f9b-92a1-4a50-9309-f0d64d9b8d19"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nom :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="69" y="51" width="229" height="20" uuid="4db0157d-f046-41d7-b5da-718f2bac2264"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nom}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="73" width="61" height="20" uuid="7fcfdc8b-f38f-4abb-810b-c23f2d45121e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fonction :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="68" y="73" width="229" height="20" uuid="050a354a-acb1-4485-b63d-35e65d0bf412"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fonction}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="103" width="381" height="1" uuid="8763f2d3-af6d-4a5e-8c0f-7b4b67ea4687"/>
+			</line>
+		</band>
+	</detail>
+	<summary>
+		<band height="87" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="287" height="16" uuid="7c2c9d55-c2ae-4193-977d-b2808a2e5bc7"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Imprimé, le " + new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="20" width="120" height="20" uuid="478a21b8-295b-4759-b59e-69edaf87eaf4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="true" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["L'intéressé (e)"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="261" y="19" width="120" height="20" uuid="b60b576c-d074-4cd9-afce-d0c50b0a204d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="true" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["La Comptabilité"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="225" y="40" width="156" height="20" uuid="7ec7705b-b473-4247-9c23-b41aa8fbb7ec"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="false" isItalic="true" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{users}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="40" width="164" height="20" uuid="ae918d1e-4056-45b3-aa3d-cfc7b3e34ffa"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="11" isBold="false" isItalic="true" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nom}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="BlankPage" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="ed89ebae-6d08-471f-b9cb-850e9c39ef7b">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="style1">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[($V{total_recette}-$V{total_depense})>=0]]></conditionExpression>
+			<style/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[($V{total_recette}-$V{total_depense})<0]]></conditionExpression>
+			<style/>
+		</conditionalStyle>
+	</style>
+	<parameter name="id_mois" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_annee" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_initial" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select id_piece,date_piece,intitule_piece,reference_piece,date_piece,type_piece, montant_piece,beneficiaire_piece,users,mois, annee,solde_h,solde_f from DECHARGE_C,HELP1  where mois=$P{id_mois} and annee=$P{id_annee} and mois=mois_h and annee=annee_h group by id_piece,type_piece,date_piece  order by date_piece,type_piece DESC]]>
+	</queryString>
+	<field name="id_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="date_piece" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="intitule_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="reference_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="type_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="montant_piece" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="beneficiaire_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="users" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mois" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annee" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="solde_h" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="solde_f" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<variable name="total_recette" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{intitule_piece}.equalsIgnoreCase("Solde Initial ")?0:$F{type_piece}.equalsIgnoreCase("Recette")?
+$F{montant_piece}:0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="total_depense" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{type_piece}.equalsIgnoreCase("Depense")?
+$F{montant_piece}:0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="solde" class="java.lang.Integer">
+		<variableExpression><![CDATA[$V{total_recette}-$V{total_depense}+$P{id_initial}]]></variableExpression>
+	</variable>
+	<variable name="initial" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{intitule_piece}.equalsIgnoreCase("Solde Initial ")?$F{montant_piece}:0+$F{solde_h}]]></variableExpression>
+	</variable>
+	<variable name="t_depense" class="java.lang.Integer" resetType="Group" resetGroup="g_date" calculation="Sum">
+		<variableExpression><![CDATA[$F{type_piece}.equalsIgnoreCase("Depense")?
+$F{montant_piece}:0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="t_recette" class="java.lang.Integer" resetType="Group" resetGroup="g_date" calculation="Sum">
+		<variableExpression><![CDATA[$F{intitule_piece}.equalsIgnoreCase("Solde Initial")?0:$F{type_piece}.equalsIgnoreCase("Recette")?
+$F{montant_piece}:0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<group name="mois">
+		<groupExpression><![CDATA[$F{mois}]]></groupExpression>
+		<groupFooter>
+			<band height="51">
+				<textField>
+					<reportElement style="style1" x="1" y="20" width="232" height="16" uuid="44610c64-9a2a-4560-b4cf-1907ef522b50"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Calibri" size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Solde Final : " +$V{solde}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="475" y="0" width="80" height="16" uuid="f76a5a34-48ed-4ded-b401-d8f3af358ffb"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Calibri" size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{total_depense}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="395" y="0" width="80" height="16" uuid="9d123043-92c3-4f8d-b757-fc02c7f976f2"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Calibri" size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{total_recette}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="0" width="395" height="16" uuid="cde80c6d-17ee-437c-bba1-3a60bea000e5"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+						<font fontName="Calibri" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="0" y="37" width="358" height="14" forecolor="#000000" uuid="a03a9212-8714-4111-8737-5347c17c3d47"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font fontName="Arial" size="10" isBold="true" isItalic="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Logicel SLM BANI+, crée et développé par IIR NIGER, +22789325552"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="g_date">
+		<groupExpression><![CDATA[$F{date_piece}]]></groupExpression>
+		<groupFooter>
+			<band height="16">
+				<textField isBlankWhenNull="true">
+					<reportElement x="475" y="0" width="80" height="16" uuid="ae67fc75-0d69-469c-b879-286622abb60d"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Calibri" size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{t_depense}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="0" y="0" width="395" height="16" uuid="d52ffb6d-d564-4207-b175-a731f6c4bff0"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+						<font fontName="Calibri" size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Total du "+new SimpleDateFormat("dd/MM/yyyy").format($F{date_piece})]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="395" y="0" width="80" height="16" uuid="e4d80c19-ae28-45ee-806b-9f5697064590"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Calibri" size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{t_recette}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="182" splitType="Stretch">
+			<staticText>
+				<reportElement x="92" y="94" width="366" height="26" uuid="b6fd533d-6854-4d1a-8293-405d01d8fa10"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="20" isBold="true" isItalic="false" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Bilan Mensuel]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="1" y="123" width="439" height="18" uuid="b6917cb4-9a9d-420c-9a58-57a24911c58c"/>
+				<box leftPadding="2">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Mois de "+ new java.text.SimpleDateFormat("MMMM").format($F{date_piece})+ " " +$P{id_annee}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="1" y="143" width="103" height="16" uuid="f8100fab-9326-4c72-a357-492ab542cc9f"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Solde Initial : "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="475" y="166" width="80" height="16" forecolor="#000000" backcolor="#FFFFFF" uuid="dcdb09d5-ab70-4e84-9aee-4f2b32f628b1"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="Calibri" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[SORTIE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="395" y="166" width="80" height="16" forecolor="#000000" backcolor="#FFFFFF" uuid="fb828e3b-e85c-471e-b071-817aed7b3544"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="Calibri" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[ENTREE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="67" y="166" width="92" height="16" forecolor="#000000" backcolor="#FFFFFF" uuid="41efa098-6563-44d3-a504-86e74d5c1adf"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="Calibri" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="159" y="166" width="236" height="16" forecolor="#000000" backcolor="#FFFFFF" uuid="1a01f44d-69e8-4317-aa7d-8e0714fe6e1a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="Calibri" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Libelle des Operations]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="166" width="67" height="16" forecolor="#000000" backcolor="#FFFFFF" uuid="5ba96e3b-bd68-451c-ab2a-00bad8c286d8"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="Calibri" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[N° PC]]></text>
+			</staticText>
+			<textField evaluationTime="Auto">
+				<reportElement x="105" y="144" width="143" height="16" uuid="73b566cb-a793-4c75-9a97-47c6011f4e60"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Calibri" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{id_initial}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="2" y="4" width="200" height="100" uuid="aa63e9ad-a645-4089-a14b-3244a7fba74a"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["C:\\Program Files (x86)\\IIR NIGER\\BANI\\REPORT\\ENTETE.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<detail>
+		<band height="16" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="67" height="16" uuid="adca81f2-db6b-4738-a947-610f56e9c1db">
+					<printWhenExpression><![CDATA[$F{intitule_piece}.equalsIgnoreCase("Solde Initial ")?false:true]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_piece}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="395" y="0" width="80" height="16" uuid="9ec7255c-81fa-44c6-868b-2a548fd223e0">
+					<printWhenExpression><![CDATA[$F{intitule_piece}.equalsIgnoreCase("Solde Initial ")?false:true]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{type_piece}.equalsIgnoreCase("Depense")?null:$F{montant_piece}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="0" width="80" height="16" uuid="60a4604a-6acd-42c9-b948-bced606af740">
+					<printWhenExpression><![CDATA[$F{intitule_piece}.equalsIgnoreCase("Solde Initial ")?false:true]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{type_piece}.equalsIgnoreCase("Recette")?null:$F{montant_piece}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="159" y="0" width="236" height="16" uuid="623ee942-54ed-4c04-91b6-8365c28b9873">
+					<printWhenExpression><![CDATA[$F{intitule_piece}.equalsIgnoreCase("Solde Initial ")?false:true]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{reference_piece}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="67" y="0" width="92" height="16" uuid="d15c4cc0-f768-4502-b0b3-81eb1ce88fda">
+					<printWhenExpression><![CDATA[$F{intitule_piece}.equalsIgnoreCase("Solde Initial ")?false:true]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format($F{date_piece})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

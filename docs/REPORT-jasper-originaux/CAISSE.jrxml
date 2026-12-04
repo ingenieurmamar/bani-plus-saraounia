@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RECU" pageWidth="595" pageHeight="421" orientation="Landscape" whenNoDataType="BlankPage" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c2d235dc-94f5-4230-858f-1ebd90b31559">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="56"/>
+	<parameter name="id_p" class="java.lang.String"/>
+	<parameter name="id_type" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select *from DECHARGE_C where id_piece=$P{id_p} and type_piece=$P{id_type}]]>
+	</queryString>
+	<field name="id_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="intitule_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="date_piece" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="type_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="montant_piece" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="beneficiaire_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="users" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="reference_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="autre_piece" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mois" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annee" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<group name="id">
+		<groupExpression><![CDATA[$F{id_piece}]]></groupExpression>
+		<groupFooter>
+			<band height="16">
+				<textField>
+					<reportElement x="0" y="0" width="344" height="16" uuid="56581e24-5d17-47f1-a188-ee6317a306b2"/>
+					<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
+						<font fontName="Calibri" size="10" isBold="false" isItalic="true" isUnderline="false" isStrikeThrough="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Imprimé, le : " + new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date())]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="116" splitType="Stretch">
+			<textField>
+				<reportElement x="73" y="92" width="404" height="22" uuid="8b7de259-dea0-4f14-b964-79ffe0c68722"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="18" isBold="true" isItalic="false" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pièce de Caisse " + $F{type_piece}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="5" y="1" width="200" height="100" uuid="57318276-87eb-4df6-8bd4-47f3a0710a67"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["C:\\Program Files (x86)\\IIR NIGER\\BANI\\REPORT\\ENTETE.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="209" splitType="Stretch">
+			<textField>
+				<reportElement x="9" y="25" width="254" height="20" uuid="6f231afc-7aca-44f4-a0fc-c21655bbd667"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="12" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{type_piece}.equalsIgnoreCase("Recette")?"Deposant :"+ $F{beneficiaire_piece}:"Beneficiaire :" + $F{beneficiaire_piece}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="8" y="2" width="254" height="20" uuid="4441287a-cf16-4b7c-8bf3-ed63bdf1a01d"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{type_piece}.equalsIgnoreCase("Recette")?"PCR N°: "+$F{id_piece}:"PCD N°: " +$F{id_piece}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="8" y="98" width="505" height="20" uuid="eb84fa9f-bfb8-4d1f-8362-b5ab081d8654"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="12" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Référence : " +$F{reference_piece}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="8" y="73" width="503" height="20" uuid="5bf1c92b-e71d-4bbf-9bb5-f0ce0e18cf4b"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="12" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Motif : " + $F{intitule_piece}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="8" y="49" width="317" height="20" uuid="557a7dcb-2ee6-469f-85c1-669e33318342"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="12" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Montant : " + $F{montant_piece} + " XOF"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="6" y="149" width="79" height="21" uuid="7165738a-d5a5-43aa-8257-75ec7115faf8"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="14" isBold="true" isItalic="false" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CAISSE"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="215" y="149" width="110" height="21" uuid="3d7599f7-e4e9-4b85-b41b-6a518bf18122"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="14" isBold="true" isItalic="false" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{type_piece}.equalsIgnoreCase("Recette")?"DEPOSANT":"Beneficiaire"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="434" y="149" width="121" height="21" uuid="677633d4-9967-4dca-91f2-90dad994180b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="14" isBold="true" isItalic="false" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CONTROLE"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="298" y="2" width="254" height="20" uuid="1cc2260e-8792-463e-a878-15d5c960e016"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="12" isBold="false" isItalic="true" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date du : " +new SimpleDateFormat("dd/MM/yyyy").format($F{date_piece})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="9" y="122" width="505" height="20" uuid="db7f4dc7-c3fb-4237-9561-f4577466494a"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
+					<font fontName="Calibri" size="12" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Imputation : " +$F{autre_piece}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

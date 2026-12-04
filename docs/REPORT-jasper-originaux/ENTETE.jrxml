@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="421" pageHeight="595" columnWidth="411" leftMargin="5" rightMargin="5" topMargin="0" bottomMargin="0" uuid="5f925fc7-36c7-4328-ae01-6d6242661efd">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[select nom_ecole,devise_ecole,adresse_ecole,tel_ecole,email_ecole from ENTETE WHERE id="Admin"]]>
+	</queryString>
+	<field name="nom_ecole" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="devise_ecole" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="adresse_ecole" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tel_ecole" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="email_ecole" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="82" splitType="Stretch">
+			<image scaleImage="FillFrame">
+				<reportElement x="279" y="3" width="81" height="64" uuid="da8082a0-811a-4df5-aa49-c7710829e5d6"/>
+				<imageExpression><![CDATA["C:\\Program Files (x86)\\IIR NIGER\\BANI\\Set Logo\\"+$F{nom_ecole}+".JPG"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="0" y="3" width="330" height="18" uuid="3e2b8522-6dcc-436e-ae69-d8e17a1b91ea"/>
+				<textElement>
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nom_ecole}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="22" width="330" height="14" uuid="ae447d9f-aec6-4187-9584-62d88b7d81f2"/>
+				<textElement>
+					<font fontName="Arial" size="10" isBold="false" isItalic="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{devise_ecole}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="37" width="330" height="14" uuid="b8bb8eca-2a84-4a04-a847-c6e5e8b45403"/>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{adresse_ecole}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="50" width="341" height="14" uuid="31602fd1-2c6b-41d2-a974-76bcb7ef3859"/>
+				<textElement>
+					<font fontName="Arial" size="10" isBold="false" isItalic="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tél: "+$F{tel_ecole}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="66" width="330" height="14" uuid="615e8600-45a1-4800-834e-e97ab239c83d"/>
+				<textElement>
+					<font fontName="Arial" size="10" isBold="false" isItalic="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Email :"+$F{email_ecole}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+</jasperReport>

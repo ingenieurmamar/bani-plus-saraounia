@@ -1,0 +1,14 @@
+{
+  "name": "bani-plus",
+  "version": "2.0.0",
+  "private": true,
+  "description": "BANI+ — Gestion de cabinet de soins (React + Vite + Express + MySQL)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "db:init": "npm run db:init --prefix server"
+  },
+  "devDependencies": { "concurrently": "^9.0.1" }
+}

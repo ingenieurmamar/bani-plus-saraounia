@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="421" pageHeight="595" whenNoDataType="BlankPage" columnWidth="397" leftMargin="12" rightMargin="12" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="76c3035a-5274-4730-8cfa-3ad12720175f">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="style1">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[]]></conditionExpression>
+			<style mode="Opaque" backcolor="#66FF66"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[]]></conditionExpression>
+			<style backcolor="#FF3333"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["C:\\Program Files (x86)\\IIR NIGER\\SLM_S\\REPORT\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="p_date" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="p_fin" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT 
+    c.nom,
+    t.id_cli,
+    t.id_date,
+    t.users,
+    t.montant,
+    t.id_date AS date_traite,
+
+    COALESCE(SUM(t.part_cli), 0) AS total_cli,
+    COALESCE(SUM(t.part_assurance), 0) AS total_assure,
+    COALESCE(SUM(r.montant), 0) AS total_regle,
+
+    (COALESCE(SUM(t.part_cli), 0) - COALESCE(SUM(r.montant), 0)) AS reste_a_payer
+
+FROM traitements t
+
+LEFT JOIN reglements r 
+    ON t.id_cli = r.id_cli
+
+LEFT JOIN clients c 
+    ON t.id_cli = c.id
+
+WHERE t.id_date<=$P{p_fin} and t.id_date>=$P{p_date}
+GROUP BY 
+    t.id_cli
+
+HAVING 
+    COALESCE(SUM(r.montant), 0) < SUM(t.part_cli)
+
+ORDER BY 
+    t.id_date ASC;]]>
+	</queryString>
+	<field name="nom" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_cli" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_date" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="users" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="montant" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="date_traite" class="java.sql.Date"/>
+	<field name="total_cli" class="java.math.BigDecimal"/>
+	<field name="total_assure" class="java.math.BigDecimal"/>
+	<field name="total_regle" class="java.math.BigDecimal"/>
+	<field name="reste_a_payer" class="java.math.BigDecimal"/>
+	<variable name="cpt" class="java.lang.Integer" calculation="DistinctCount">
+		<variableExpression><![CDATA[$F{id_cli}]]></variableExpression>
+	</variable>
+	<variable name="t_partcli" class="java.lang.Integer" resetType="Group" resetGroup="G_users" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_cli}.intValue()]]></variableExpression>
+	</variable>
+	<variable name="s_partcli" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_cli}.intValue()]]></variableExpression>
+	</variable>
+	<group name="G_users">
+		<groupExpression><![CDATA[$F{users}]]></groupExpression>
+	</group>
+	<group name="G_ID">
+		<groupExpression><![CDATA[]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="149" splitType="Stretch">
+			<subreport>
+				<reportElement x="4" y="3" width="200" height="100" uuid="50262047-49b3-48c8-9d48-c5e32e24ae3d"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["C:\\Program Files (x86)\\IIR NIGER\\BANI\\REPORT\\ENTETE.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement x="0" y="88" width="397" height="20" uuid="bef75e6a-9092-40a5-b80c-9bec87f4b363"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="16" isBold="true" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Situaton Factures Impayés"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="style1" x="75" y="131" width="118" height="18" uuid="c9f27ea6-46eb-438d-99f3-f0b54e5059e3"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOMS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="279" y="131" width="46" height="18" uuid="38f4e422-86bb-4a5e-a79e-d9205d75600f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[USERS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="style1" x="0" y="131" width="26" height="18" uuid="29fd9333-5ecc-4e9b-beda-ade2b5d43b87"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N°]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="style1" x="26" y="131" width="49" height="18" uuid="98cc109d-f389-4bb8-84a3-f5c8e8b12889"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ID CLI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="style1" x="241" y="131" width="38" height="18" uuid="eeb8b187-6eb7-4488-8815-5d5986c85607"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="style1" x="193" y="131" width="48" height="18" uuid="5d61279b-caea-4944-8c07-12b3f886efe9"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DATE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="style1" x="359" y="131" width="38" height="18" uuid="246a494a-678c-43c7-83e5-91fdeeae09c8"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RESTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="style1" x="325" y="131" width="34" height="18" uuid="705192c5-0013-4f00-b4c3-e77d2d815588"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REGLE]]></text>
+			</staticText>
+			<textField evaluationTime="Auto" pattern="#,##0">
+				<reportElement x="62" y="110" width="87" height="16" uuid="3a5e845e-805d-4431-8a7c-2ac3b5ab2337"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format($P{p_date})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="110" width="61" height="16" uuid="65abc32a-ba3a-4b0e-8bf5-c25634ab658f"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Audit du :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="155" y="110" width="38" height="16" uuid="0126ffda-c2e9-45dd-a72f-d905787531e4"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Au :]]></text>
+			</staticText>
+			<textField evaluationTime="Auto" pattern="#,##0">
+				<reportElement x="192" y="110" width="87" height="16" uuid="8fd5c608-ca89-4e0a-9e3e-a55e714becee"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format($P{p_fin})]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="18" splitType="Stretch">
+			<textField pattern="#,##0">
+				<reportElement style="style1" x="193" y="0" width="48" height="18" uuid="13aa8ced-d47d-4b01-94af-32dbe8ac4874"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yy").format($F{id_date})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="style1" x="75" y="0" width="118" height="18" uuid="fea3b639-3b48-49df-99a2-e0c195af4119"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nom}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="style1" x="0" y="0" width="26" height="18" uuid="68427278-c4f2-451d-bd36-a0116b172a7e"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{cpt}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Auto" pattern="#,##0">
+				<reportElement style="style1" x="325" y="0" width="34" height="18" uuid="ae5f524d-38fc-490c-b4fd-6197a62b3743"/>
+				<box rightPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_regle}.intValue()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="style1" x="26" y="0" width="49" height="18" uuid="0d547d60-db55-4ff2-971e-247147f7b4cf"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_cli}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement style="style1" x="241" y="0" width="38" height="18" uuid="c89f18b1-3095-4d7b-bc65-8488bb42d933"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_cli}.intValue()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="279" y="0" width="46" height="18" uuid="df3e1617-0fb9-4d2f-978e-6fe743391ee2"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{users}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement style="style1" x="359" y="0" width="38" height="18" uuid="57b3819d-2b8a-4da5-9249-c74cf8e0e3ae"/>
+				<box rightPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{reste_a_payer}.intValue()]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="19">
+			<textField evaluationTime="Auto" pattern="#,##0">
+				<reportElement x="104" y="3" width="101" height="16" uuid="545b66df-0572-4c30-8aa8-000d06208c59"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{s_partcli}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="3" width="103" height="16" uuid="51176105-12a9-43c4-bea0-671f1679b3aa"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Global Impayés :]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
