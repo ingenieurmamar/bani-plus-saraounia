@@ -9,11 +9,12 @@ const defaultOrigins = [
   'http://localhost:4010',
 ];
 
-const rawOrigins = env('CLIENT_ORIGIN', defaultOrigins.join(','));
-const clientOrigins = rawOrigins
+const extraOrigins = env('CLIENT_ORIGIN', '')
   .split(',')
   .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
+const clientOrigins = [...new Set([...extraOrigins, ...defaultOrigins])];
 
 export const config = {
   isProd,

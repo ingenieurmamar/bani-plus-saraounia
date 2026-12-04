@@ -39,13 +39,19 @@ export function signToken(user) {
 
 export const verifyToken = (t) => jwt.verify(t, config.jwtSecret, { algorithms: ['HS256'] });
 
-export const cookieOptions = () => ({
-  httpOnly: true,
-  secure: config.isProd,
-  sameSite: config.isProd ? 'none' : 'lax',
-  maxAge: config.tokenTtlHours * 3600 * 1000,
-  path: '/',
-});
+export const cookieOptions = (req) => {
+  const isHttps =
+    Boolean(req?.secure) ||
+    req?.get?.('x-forwarded-proto')?.split(',')[0]?.trim() === 'https';
+
+  return {
+    httpOnly: true,
+    secure: isHttps,
+    sameSite: isHttps ? 'none' : 'lax',
+    maxAge: config.tokenTtlHours * 3600 * 1000,
+    path: '/',
+  };
+};
 
 export function randomPassword() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
